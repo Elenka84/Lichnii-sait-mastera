@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ремонт автоматических кофемашин для дома и офиса</title>
+  <meta
+    name="description"
+    content="Мастер по ремонту автоматических кофемашин для дома и офиса. Диагностика, чистка, декальцинация, ремонт капучинатора, замена помпы, устранение протечек."
+  />
+  <meta name="theme-color" content="#7c4a28" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    if (localStorage.getItem("coffeemaster-hide-welcome") === "1") document.documentElement.classList.add("welcome-skip");
+    (function () {
+      var t = localStorage.getItem("coffeemaster-theme");
+      if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (t === "light") document.documentElement.removeAttribute("data-theme");
+      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-icon" aria-hidden="true">☕</div>
+      <p class="welcome-kicker">CoffeeMaster</p>
+      <h2 id="welcomeTitle" class="welcome-title">Добро пожаловать</h2>
+      <p class="welcome-text">
+        Лендинг мастера по ремонту автоматических кофемашин: услуги, ориентиры по ценам,
+        заявка и ответы на частые вопросы — на одной странице.
+      </p>
+      <button type="button" class="btn btn-primary welcome-btn" id="welcomeDismiss">Перейти к сайту</button>
+      <label class="welcome-remember">
+        <input type="checkbox" id="welcomeRemember" />
+        <span>Не показывать при следующем визите</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>Ремонт автоматических кофемашин для дома и офиса • Ежедневно: 8:00–21:00</div>
+      <div>
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a> •
+        <a href="mailto:master@coffee-service.ru">master@coffee-service.ru</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="CoffeeMaster — на главную">
+        <span aria-hidden="true">☕</span>
+        Coffee<span>Master</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <ul class="menu">
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#advantages">Преимущества</a></li>
+          <li><a href="#prices">Цены</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" id="themeToggleDesktop" aria-label="Переключить тему оформления" title="Светлая / тёмная тема">
+            <span class="theme-icon sun" aria-hidden="true">☀</span>
+            <span class="theme-icon moon" aria-hidden="true">☽</span>
+          </button>
+          <a class="btn btn-secondary" href="tel:+79991234567">Позвонить</a>
+          <a class="btn btn-primary" href="#form">Оставить заявку</a>
+        </div>
+      </nav>
+
+      <button
+        class="mobile-toggle"
+        id="mobileToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobilePanel"
+        aria-label="Открыть меню"
+      >
+        <span class="bar" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="mobile-panel" id="mobilePanel">
+      <div class="container mobile-panel-inner">
+        <nav aria-label="Мобильная навигация">
+          <ul class="mobile-menu">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#advantages">Преимущества</a></li>
+            <li><a href="#prices">Цены</a></li>
+            <li><a href="#faq">Вопросы</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" aria-label="Переключить тему оформления" title="Светлая / тёмная тема">
+            <span class="theme-icon sun" aria-hidden="true">☀</span>
+            <span class="theme-icon moon" aria-hidden="true">☽</span>
+          </button>
+          <a class="btn btn-secondary" href="tel:+79991234567">Позвонить</a>
+          <a class="btn btn-primary" href="#form">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">☕ Узкая специализация по автоматическим кофемашинам</div>
+          <h1>Ремонт автоматических кофемашин для дома и офиса</h1>
+          <p>
+            Частный мастер с выездом. Диагностика, чистка, декальцинация,
+            ремонт капучинатора, замена помпы, устранение протечек и восстановление
+            работы автоматических кофемашин.
+          </p>
+
+          <div class="hero-badges">
+            <div class="badge">Выезд в день обращения</div>
+            <div class="badge">Диагностика при ремонте</div>
+            <div class="badge">Гарантия на работы</div>
+            <div class="badge">Для дома и офиса</div>
+          </div>
+
+          <div class="nav-actions">
+            <a class="btn btn-primary" href="#form">Вызвать мастера</a>
+            <a class="btn btn-ghost" href="#prices">Смотреть цены</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Какие кофемашины обслуживаются">
+          <h2>Что обслуживаем</h2>
+          <p>Только автоматические кофемашины для домашнего и офисного использования.</p>
+
+          <ul class="hero-card-list">
+            <li><strong>✓</strong><span>Домашние автоматические кофемашины</span></li>
+            <li><strong>✓</strong><span>Офисные автоматические кофемашины</span></li>
+            <li><strong>✓</strong><span>Молочные системы и капучинаторы</span></li>
+            <li><strong>✓</strong><span>Профилактика, чистка и обслуживание</span></li>
+          </ul>
+
+          <a class="btn btn-primary" href="#form" style="width:100%;">Оставить заявку</a>
+          <div class="mini-note">Можно сразу указать бренд и коротко описать проблему.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title">Услуги мастера</h2>
+        <p class="section-subtitle">
+          Работаем именно с автоматическими кофемашинами: быстро находим неисправность,
+          согласовываем стоимость и выполняем ремонт или обслуживание.
+        </p>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon">🔍</div>
+            <h3>Диагностика</h3>
+            <p>
+              Определим причину неисправности: кофемашина не включается, не подает воду,
+              течет, не готовит кофе или показывает ошибку.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛠</div>
+            <h3>Ремонт</h3>
+            <p>
+              Ремонт и замена помпы, клапанов, уплотнителей, датчиков, трубок,
+              заварочного узла и других элементов автоматической кофемашины.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✨</div>
+            <h3>Чистка и обслуживание</h3>
+            <p>
+              Декальцинация, удаление кофейных масел, промывка молочной системы,
+              профилактика и настройка после длительного использования.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="advantages">
+      <div class="container">
+        <h2 class="section-title">Почему обращаются ко мне</h2>
+        <p class="section-subtitle">
+          Узкая специализация на автоматических кофемашинах позволяет быстрее находить
+          причину поломки и не предлагать лишнего.
+        </p>
+
+        <div class="feature-list">
+          <article class="feature-item">
+            <div class="feature-mark">✓</div>
+            <div>
+              <h3>Специализация</h3>
+              <p>Работа только с автоматическими кофемашинами для дома и офиса.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-mark">✓</div>
+            <div>
+              <h3>Выезд к клиенту</h3>
+              <p>Не нужно везти технику в сервис, если проблему можно решить на месте.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-mark">✓</div>
+            <div>
+              <h3>Понятная диагностика</h3>
+              <p>Сначала объясняю причину поломки, потом согласовываю стоимость работ.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-mark">✓</div>
+            <div>
+              <h3>Дом и офис</h3>
+              <p>Работаю как с домашними автоматическими машинами, так и с офисной техникой.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps">
+      <div class="container">
+        <h2 class="section-title">Как проходит работа</h2>
+        <p class="section-subtitle">
+          Всё просто: вы оставляете заявку, я уточняю проблему, приезжаю, провожу диагностику
+          и после согласования выполняю ремонт или обслуживание.
+        </p>
+
+        <div class="cards-4">
+          <article class="step-card">
+            <h3>Заявка</h3>
+            <p>Вы оставляете заявку и указываете модель кофемашины и проблему.</p>
+          </article>
+
+          <article class="step-card">
+            <h3>Уточнение</h3>
+            <p>Я связываюсь с вами, уточняю детали и согласовываю удобное время.</p>
+          </article>
+
+          <article class="step-card">
+            <h3>Диагностика</h3>
+            <p>Провожу осмотр и определяю точную причину неисправности.</p>
+          </article>
+
+          <article class="step-card">
+            <h3>Ремонт</h3>
+            <p>После согласования стоимости выполняю ремонт и проверяю работу кофемашины.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <h2 class="section-title">Примерные цены</h2>
+        <p class="section-subtitle">
+          Итоговая стоимость зависит от модели автоматической кофемашины,
+          характера неисправности и необходимости замены деталей.
+        </p>
+
+        <div class="price-wrap">
+          <div class="price-table">
+            <table aria-label="Таблица цен">
+              <thead>
+                <tr>
+                  <th>Услуга</th>
+                  <th>Описание</th>
+                  <th>Цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Диагностика</td>
+                  <td>Определение причины неисправности</td>
+                  <td>от 500 ₽</td>
+                </tr>
+                <tr>
+                  <td>Чистка</td>
+                  <td>Удаление кофейных масел и внутренних загрязнений</td>
+                  <td>от 1500 ₽</td>
+                </tr>
+                <tr>
+                  <td>Декальцинация</td>
+                  <td>Удаление накипи и обслуживание нагревательной системы</td>
+                  <td>от 1800 ₽</td>
+                </tr>
+                <tr>
+                  <td>Ремонт капучинатора</td>
+                  <td>Восстановление работы молочной системы</td>
+                  <td>от 2000 ₽</td>
+                </tr>
+                <tr>
+                  <td>Замена уплотнителей</td>
+                  <td>Устранение протечек и восстановление герметичности</td>
+                  <td>от 1200 ₽</td>
+                </tr>
+                <tr>
+                  <td>Замена помпы</td>
+                  <td>Если кофемашина не качает воду или подает слабо</td>
+                  <td>от 3000 ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="price-note">
+            Здесь укажи свои реальные цены, телефон, территорию выезда и бренды, с которыми работаешь.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Автоматическая кофемашина работает с перебоями?</h2>
+            <p>
+              Чем раньше провести диагностику и обслуживание, тем выше шанс избежать
+              серьёзной поломки и дорогого ремонта.
+            </p>
+          </div>
+
+          <div class="nav-actions">
+            <a href="tel:+79991234567" class="btn btn-secondary">Позвонить</a>
+            <a href="#form" class="btn btn-primary">Оставить заявку</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+        <p class="section-subtitle">
+          Ответы на вопросы, которые чаще всего задают перед ремонтом автоматической кофемашины.
+        </p>
+
+        <div class="faq" id="faqList">
+          <article class="faq-item active">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="true">
+                Вы работаете только с автоматическими кофемашинами?
+                <span class="faq-sign">−</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <div>
+                <p>Да. Сайт и услуги ориентированы только на автоматические кофемашины для дома и офиса.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                Можно ли провести ремонт на месте?
+                <span class="faq-sign">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <div>
+                <p>Во многих случаях да. Если неисправность позволяет, диагностика и ремонт выполняются у вас дома или в офисе.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                Вы обслуживаете кофемашины в офисах?
+                <span class="faq-sign">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <div>
+                <p>Да, обслуживание и ремонт офисных автоматических кофемашин также входят в услуги.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                Есть ли гарантия на работы?
+                <span class="faq-sign">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <div>
+                <p>Да, после ремонта предоставляется гарантия на выполненные работы и заменённые элементы.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contact-grid">
+          <section class="contact-card">
+            <h2>Контакты</h2>
+            <p>
+              Свяжитесь удобным способом. Можно сразу написать модель автоматической
+              кофемашины и описать проблему.
+            </p>
+
+            <ul class="contact-list">
+              <li><strong>Телефон:</strong> <a href="tel:+79991234567">+7 (999) 123-45-67</a></li>
+              <li><strong>WhatsApp:</strong> <a href="https://wa.me/79991234567" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a></li>
+              <li><strong>Email:</strong> <a href="mailto:master@coffee-service.ru">master@coffee-service.ru</a></li>
+              <li><strong>График:</strong> Ежедневно с 8:00 до 21:00</li>
+              <li><strong>Выезд:</strong> Дом и офис, по городу и ближайшим районам</li>
+            </ul>
+
+            <div class="note-box">
+              Здесь можно указать реальные контакты и точную территорию выезда.
+            </div>
+          </section>
+
+          <section class="form-card" id="form">
+            <h2>Оставить заявку</h2>
+
+            <div class="status-message success" id="successMessage" role="status" aria-live="polite">
+              Спасибо! Заявка отправлена. Я скоро свяжусь с вами.
+            </div>
+
+            <div class="status-message error" id="errorMessage" role="alert" aria-live="assertive">
+              Проверьте обязательные поля формы.
+            </div>
+
+            <form id="requestForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Ваше имя *</label>
+                  <input type="text" id="name" name="name" placeholder="Например: Елена" autocomplete="name" />
+                  <div class="field-error" id="nameError">Введите имя.</div>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Телефон *</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" />
+                  <div class="field-error" id="phoneError">Введите корректный телефон.</div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="brand">Бренд кофемашины</label>
+                <select id="brand" name="brand">
+                  <option value="">Выберите бренд</option>
+                  <option>Delonghi</option>
+                  <option>Philips</option>
+                  <option>Saeco</option>
+                  <option>Jura</option>
+                  <option>Krups</option>
+                  <option>Bosch</option>
+                  <option>Siemens</option>
+                  <option>Nivona</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="problem">Опишите проблему</label>
+                <textarea
+                  id="problem"
+                  name="problem"
+                  placeholder="Например: не подает воду, течет, не делает кофе, не взбивает молоко..."
+                ></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Отправить заявку</button>
+
+              <div class="form-note">
+                Это демонстрационная форма. Для реальной отправки можно подключить Telegram, email или backend.
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">CoffeeMaster</div>
+          <div class="footer-text">
+            Мастер по ремонту автоматических кофемашин для дома и офиса.
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Навигация</div>
+          <div class="footer-links">
+            <a href="#services">Услуги</a>
+            <a href="#advantages">Преимущества</a>
+            <a href="#prices">Цены</a>
+            <a href="#faq">Вопросы</a>
+            <a href="#contacts">Контакты</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Контакты</div>
+          <div class="footer-links">
+            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+            <a href="mailto:master@coffee-service.ru">master@coffee-service.ru</a>
+            <a href="https://wa.me/79991234567" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 CoffeeMaster. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-buttons" aria-label="Быстрые действия">
+    <button type="button" class="floating-btn scroll-top-btn" id="scrollTopBtn" hidden aria-hidden="true" title="Наверх" aria-label="Наверх">↑</button>
+    <a class="floating-btn phone-btn" href="tel:+79991234567" title="Позвонить" aria-label="Позвонить">☎</a>
+    <a class="floating-btn wa-btn" href="https://wa.me/79991234567" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Написать в WhatsApp">✆</a>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+
+</body>
+</html>
